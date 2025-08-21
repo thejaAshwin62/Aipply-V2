@@ -1,0 +1,40 @@
+
+services:
+  node-mock-question-service:
+    build:
+      context: ./NodeMockQuestionService   # path to your Node.js service
+    container_name: mock-question-service
+    ports:
+      - "3001:3001"
+    environment:
+      - GOOGLE_API_KEY=AIzaSyAzc4ubC9qZkfNtyVRkFYadKeN9mK4SU5Q
+    restart: unless-stopped
+    networks:
+      - app-network
+
+  aipply-backend:
+    build:
+      context: ./SpringBackend                 # path to your Spring Boot backend
+      dockerfile: Dockerfile
+    container_name: aipply-backend
+    ports:
+      - "8080:8080"
+    environment:
+      - JAVA_OPTS=-Xmx512m -Xms256m
+      - SPRING_PROFILES_ACTIVE=production
+      - MOCKAI_BASE_URL=http://mock-question-service:3001
+    restart: unless-stopped
+    depends_on:
+      - node-mock-question-service
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/actuator/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge

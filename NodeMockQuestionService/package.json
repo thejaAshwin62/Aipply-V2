@@ -1,0 +1,29 @@
+{
+  "name": "mock-question-service",
+  "version": "1.0.0",
+  "description": "Node.js service for generating mock interview questions using Google AI",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js"
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.24.0",
+    "express": "^4.19.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.4"
+  },
+  "keywords": [
+    "ai",
+    "interview",
+    "questions",
+    "mock",
+    "gemini"
+  ],
+  "author": "Aipply Team",
+  "license": "MIT"
+}
